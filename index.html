@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tea Break ☕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#f6d365,#fda085);
+color:#333;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+width:90%;
+max-width:420px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+animation:fade 0.8s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(25px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+margin-bottom:10px;
+}
+
+p{
+margin:15px 0;
+font-size:18px;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.yes{
+background:#ff914d;
+color:white;
+}
+
+.no{
+background:#ddd;
+}
+
+.action{
+display:block;
+width:100%;
+background:#4CAF50;
+color:white;
+}
+
+.whatsapp{
+background:#25D366;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>☕ Tea Break?</h1>
+
+<p id="welcomeText">Welcome! 😊</p>
+
+<p>Do you want to have a tea break with Abhishek?</p>
+
+<div id="choice">
+<button class="yes" onclick="showOptions()">Yes ☕</button>
+<button class="no" onclick="sayNo()">Maybe Later</button>
+</div>
+
+<div id="options" class="hidden">
+
+<p>Great! Choose how you'd like to connect:</p>
+
+<button class="action"
+onclick="callMe()">📞 Call Abhishek</button>
+
+<button class="action whatsapp"
+onclick="whatsappMe()">💬 Message on WhatsApp</button>
+
+</div>
+
+<p id="response"></p>
+
+</div>
+
+<script>
+
+const phoneNumber = "8802967173";
+
+function showOptions(){
+document.getElementById("options").classList.remove("hidden");
+document.getElementById("response").innerText =
+"Tea tastes better with good company ☕😊";
+}
+
+function sayNo(){
+document.getElementById("response").innerText =
+"No worries! Tea will wait for you 😄";
+}
+
+function callMe(){
+window.location.href = "tel:" + phoneNumber;
+}
+
+function whatsappMe(){
+const message = encodeURIComponent(
+"Hi Abhishek ☕, I’m ready for a tea break!"
+);
+
+window.open(
+"https://wa.me/91" + phoneNumber + "?text=" + message,
+"_blank"
+);
+}
+
+</script>
+
+</body>
+</html>
